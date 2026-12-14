@@ -962,3 +962,78 @@ and no broken reference — no hygiene fix was made this run.
    that never happened) with the newer, more concrete "agent governs its own
    coding agent" angle is a stronger fit for a tools-directory audience that
    specifically curates developer/AI-agent tooling.
+
+## 2026-12-14
+
+**Repo:** rajab2030/rmt-platform
+**Description:** A free "ask me first" layer for AI agents: risky actions wait for your yes, and every action leaves a record you can check. 2-minute local demo.
+**Last push:** 2026-12-13T01:42:59Z
+
+| Metric | Value |
+|---|---|
+| Stars | 0 |
+| Forks | 2 |
+| Topics | agent-governance, ai-agents, ai-governance, audit-trail, control-plane, devops-automation, homelab, llm-agents, policy-engine, risk-management (all 10 expected topics present) |
+
+Traffic data (trailing 14-day window, 2026-11-30 through 2026-12-13 — `gh api`
+was reachable this run):
+
+| Metric (trailing 14 days) | Value |
+|---|---|
+| Views | 0 (0 unique visitors) |
+| Clones | 294 (125 unique cloners) |
+| Top referrers | none recorded |
+| Top popular paths | none recorded |
+
+**Deltas vs. prior entry (2026-12-10):**
+
+- Stars: 0 → 0 (no change, fifteen consecutive tracked weeks now)
+- Forks: 2 → 2 (no change)
+- Views (trailing 14d): 0 (0 unique) → 0 (0 unique) (no change, third
+  zero-view week in the last four entries)
+- Clones (trailing 14d): 228 (90 unique) → 294 (125 unique) — up roughly 29%
+  on total clones and 39% on unique cloners. Still no referrer evidence
+  behind the volume, consistent with the CI/bot/mirror explanation flagged
+  repeatedly since 2026-10-12 rather than a read on organic interest either
+  way.
+
+Repo-side, this was the biggest week in the tracked log: **RMT shipped its
+first versioned release, v0.1.0** (tag pushed, `docs/releases/v0.1.0.md`
+finalized 2026-12-12), alongside a cluster of changes aimed squarely at
+lowering the barrier to actually trying it — the README and homepage were
+rewritten in plain language with an in-browser replay of the demo walkthrough
+(`docs: plain-language README and homepage with in-browser demo replay`,
+2026-12-11, Arabic README kept in sync the same day), a new
+`quickstart/run-demo-windows.ps1` lets Windows users run the full demo with
+just Python 3.12 and Git — no Docker required — and the homepage picked up a
+"free setup help" offer for anyone who gets stuck. Separately,
+`feat(coding-agent): agent-only token and fail-closed sudo (agent governance
+phase 1b)` (#48, 2026-12-11) hardens the same self-governing coding-agent
+guard highlighted in last week's entry: the guard's own authority token is
+now agent-only-scoped, and a `sudo` escalation check that can't be evaluated
+now fails **closed** (holds for review) rather than failing open. All of
+this landed above Core, no `app/core` change. A spot check of
+README-referenced relative links (README.md, README.ar.md, and
+`docs/releases/v0.1.0.md`) found no broken paths, and repo topics are
+unchanged and complete — no hygiene fix was made this run.
+
+**Suggested next actions (outside GitHub):**
+
+1. **Launch v0.1.0 on Product Hunt** (https://www.producthunt.com/posts/new)
+   — never suggested in any prior week, and this is the first week the repo
+   actually has what Product Hunt's audience expects: a tagged first release,
+   a try-it path that needs nothing but Docker, *and* a no-Docker path
+   (`quickstart\run-demo-windows.ps1`) for anyone who doesn't want to install
+   it, plus an in-browser replay for people who just want to watch before
+   trying anything locally. Lead with "the first release of a free layer that
+   makes risky AI-agent actions wait for your yes" rather than any single
+   feature.
+2. **Post the agent-only-token / fail-closed-sudo hardening (#48) to
+   r/netsec** (https://www.reddit.com/r/netsec/submit) — a security-focused
+   audience this log hasn't pitched to before (distinct from r/devops,
+   r/LocalLLaMA, r/selfhosted, and the awesome-list PRs already suggested).
+   The concrete hook: when the check that decides whether an AI agent may run
+   `sudo` can't be evaluated, it now holds for review instead of letting the
+   command through — a fail-closed design decision security readers
+   specifically look for, with the enforcement code to back it up
+   (`#48`, agent governance phase 1b).
