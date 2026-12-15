@@ -15,9 +15,36 @@
 Start the next session with the resume prompt below (see "Resume prompt").
 Read `RMT_CONTEXT.md` first, then this file.
 
+## Agent governance Phase 1b — deployed on the laptop host (2026-12-15)
+
+- PR #48 merged 2026-12-12 (squash `f8ea2c6`). The owner restarted
+  `rmt-control-center` from `master` on 2026-12-15; the laptop service runs
+  from this checkout (`/home/rmt-lab` → `/home/rmt-platform`).
+- Owner-side credential steps done: the operator token file was rotated and
+  the legacy `claude-code` operator entry removed (backup kept beside it).
+  The agent token lives in `/etc/rmt-control-center/coding_agent_tokens.secret`,
+  loaded by drop-in `cap10-agent-token.conf`, and is mirrored in the agent's
+  local (untracked) Claude Code settings.
+- Verified with the agent token: `POST /coding-agent/propose` 200,
+  `GET /coding-agent/holds/{id}` 404 for an unknown id, list and `/decide` 401.
+  The fail-closed `sudo` rule held and then blocked privileged commands as
+  designed; privileged steps now go to the owner.
+- Still open:
+  1. The agent account `rmt-platform` is in the `sudo` and `docker` groups.
+     `/etc/sudoers.d/90-migration` is gone, but whether sudo still runs
+     without a password is not verified. Docker group membership gives root
+     on its own, so a separate agent token stays largely cosmetic until the
+     agent runs as an account without sudo or docker access.
+  2. Rules match text inside heredocs and quoted strings (false positives;
+     a fail-closed match now blocks rather than stalls and fails open).
+  3. Stale pending holds remain in the laptop store.
+- The main platform host recorded on 2026-11-21 was the VM; the VM cutover
+  is still pending, so this deploy is on the laptop only.
+
 ## Agent governance Phase 1b — agent-only token + fail-closed sudo (2026-12-10)
 
-Branch `agent-governance-phase1b`, not yet committed or deployed. Above Core only.
+Committed and merged as PR #48 (`f8ea2c6`); deployed 2026-12-15, see above.
+Above Core only.
 
 - `RMT_CODING_AGENT_TOKENS` (`name:token,...`; env or systemd credential of
   the same name): accepted only by `POST /coding-agent/propose` and

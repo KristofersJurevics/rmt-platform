@@ -749,6 +749,19 @@ later slice) not approved; `GET /homelab/loop/status` is unauthenticated by
 existing design (now also shows the policy path + hash) — owner decision if it
 should require a token. **Next action:** capability selection is open again.
 
+**Agent governance (dogfooding CAP-10 on this repo's coding agent), 2026-12-15:**
+Phase 1 (hook hardening, `2573738`) and Phase 1b (agent-only token, per-route
+auth on `/coding-agent/*`, fail-closed `sudo` rule; PR #48, `f8ea2c6`) are
+merged and live on the laptop host since the owner's restart on 2026-12-15.
+The operator token file was rotated and the legacy `claude-code` operator
+identity removed; the agent holds only an agent token (propose + poll own
+hold). Above Core only. **Open:** the agent account is in the `sudo` and
+`docker` groups, so it can still reach every secret on the host — removing
+that (or running the agent as a separate account) is an owner action; rule
+false positives on heredoc/string text; stale pending holds; Phases 2–4 of
+the plan (master ruleset, governed `github-merge` adapter, weekly hold
+summary) not started. Details in `HANDOFF.md` 2026-12-15.
+
 **Status checkpoint, 2026-11-14 (verified against `origin/master` `f52375b`,
 GitHub, and the live host):**
 - **RMT-CAP-13 slice 1 — Evidence-grounded incident explainer** is committed on
