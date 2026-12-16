@@ -27,8 +27,19 @@ a small allowlist (`bash`, `ssh`, `xargs`, `./x`, `make` ...), a write to an
 executed location (rc files, `*.sh`, git hooks, systemd, cron, sudoers),
 a risky env assignment, or anything unparseable leaves the command matched
 exactly as before. Replaying the 70 stored command holds: 7 false positives
-cleared, every real match kept. Not deployed: the live guard keeps the old
-behavior until the service restarts on the merged code.
+cleared, every real match kept. Merged as PR #54 (`08e06b9`).
+
+Hold polls: merged as PR #55 (`ead4131`). The hook no longer fails open on
+one failed `GET /coding-agent/holds/{id}`; failures are tolerated for
+`RMT_CODING_AGENT_POLL_UNREACHABLE_S` (default 30s) and a good poll resets
+the window. Cause: on 2026-12-11 one poll stalled past the 5s timeout,
+ended hold `eaba8340`, and let a push to master through undecided.
+
+Deploy state: #55 is hook-side and live from this checkout as of `master`
+at `ead4131`. #54 is backend-side and **not live**: the service was
+restarted at 2026-12-16 18:42 UTC while the checkout was on the #55 branch
+cut before #54 (`bff3a38` base). Owner action: restart
+`rmt-control-center` from `master`.
 
 ## Agent governance Phase 1b — deployed on the laptop host (2026-12-15)
 
