@@ -36,10 +36,10 @@ the window. Cause: on 2026-12-11 one poll stalled past the 5s timeout,
 ended hold `eaba8340`, and let a push to master through undecided.
 
 Deploy state: #55 is hook-side and live from this checkout as of `master`
-at `ead4131`. #54 is backend-side and **not live**: the service was
-restarted at 2026-12-16 18:42 UTC while the checkout was on the #55 branch
-cut before #54 (`bff3a38` base). Owner action: restart
-`rmt-control-center` from `master`.
+at `ead4131`. #54 is backend-side: a first restart at 18:42 UTC
+ran the #55 branch cut before #54; the owner restarted again at 21:19 UTC
+on `master` and #54 is live (a heredoc containing `sudo` text now passes
+the fail-closed rule).
 
 ## Agent governance Phase 1b — deployed on the laptop host (2026-12-15)
 
